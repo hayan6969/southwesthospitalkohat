@@ -352,7 +352,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       
       // Attempt global sign out (fallback if it fails)
       try {
-        await supabase.auth.signOut({ scope: 'global' });
+        await supabase.auth.signOut({ scope: 'local' });
       } catch (err) {
         // Ignore errors as we already cleaned up locally
       }

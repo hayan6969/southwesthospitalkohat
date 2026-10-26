@@ -90,11 +90,11 @@ export default function Auth() {
 
     try {
       // Clean up any existing auth state to prevent conflicts
-      cleanupAuthState();
+
       
       // Attempt to sign out any existing session
       try {
-        await supabase.auth.signOut({ scope: 'global' });
+        await supabase.auth.signOut({ scope: 'local' });
       } catch (err) {
         // Continue even if this fails
         console.log('Sign out cleanup failed, continuing...');
