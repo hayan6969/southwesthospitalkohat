@@ -83,30 +83,51 @@ export function TestUtilizationReport() {
   const [customTo, setCustomTo] = useState(defaultCustomTo);
 
   // 1. Calculate Date Range & Month Buckets
-  const { startDate, endDate, dateRangeStr, periodLabel, monthKeys, monthLabels } = useMemo(() => {
-    let s: Date, e: Date, pLabel: string;
+  const handlePresetChange = (v: PresetRange) => {
+    setPreset(v);
+    if (v === "prev3months") {
+      setCustomFrom(format(startOfMonth(subMonths(now, 2)), "yyyy-MM-dd"));
+      setCustomTo(format(endOfMonth(now), "yyyy-MM-dd"));
+    } else if (v === "thisMonth") {
+      setCustomFrom(format(startOfMonth(now), "yyyy-MM-dd"));
+      setCustomTo(format(endOfMonth(now), "yyyy-MM-dd"));
+    } else if (v === "lastMonth") {
+      setCustomFrom(format(startOfMonth(subMonths(now, 1)), "yyyy-MM-dd"));
+      setCustomTo(format(endOfMonth(subMonths(now, 1)), "yyyy-MM-dd"));
+    } else if (v === "prev6months") {
+      setCustomFrom(format(startOfMonth(subMonths(now, 5)), "yyyy-MM-dd"));
+      setCustomTo(format(endOfMonth(now), "yyyy-MM-dd"));
+    }
+  };
 
+  const handleFromChange = (val: string) => {
+    setCustomFrom(val);
+    setPreset("custom");
+  };
+
+  const handleToChange = (val: string) => {
+    setCustomTo(val);
+    setPreset("custom");
+  };
+
+  const { startDate, endDate, dateRangeStr, periodLabel, monthKeys, monthLabels } = useMemo(() => {
+    const s = customFrom && !isNaN(new Date(`${customFrom}T00:00:00`).getTime())
+      ? startOfDay(new Date(`${customFrom}T00:00:00`))
+      : startOfMonth(subMonths(now, 2));
+
+    const e = customTo && !isNaN(new Date(`${customTo}T23:59:59`).getTime())
+      ? endOfDay(new Date(`${customTo}T23:59:59`))
+      : endOfMonth(now);
+
+    let pLabel = "FOR SELECTED PERIOD";
     if (preset === "prev3months") {
-      // 3 full calendar months ending with current month
-      s = startOfMonth(subMonths(now, 2));
-      e = endOfMonth(now);
       pLabel = "FOR PREVIOUS THREE MONTHS";
     } else if (preset === "thisMonth") {
-      s = startOfMonth(now);
-      e = endOfMonth(now);
       pLabel = "FOR CURRENT MONTH";
     } else if (preset === "lastMonth") {
-      s = startOfMonth(subMonths(now, 1));
-      e = endOfMonth(subMonths(now, 1));
       pLabel = "FOR LAST MONTH";
     } else if (preset === "prev6months") {
-      s = startOfMonth(subMonths(now, 5));
-      e = endOfMonth(now);
       pLabel = "FOR PREVIOUS SIX MONTHS";
-    } else {
-      s = customFrom ? startOfDay(new Date(`${customFrom}T00:00:00`)) : startOfMonth(subMonths(now, 2));
-      e = customTo ? endOfDay(new Date(`${customTo}T23:59:59`)) : endOfMonth(now);
-      pLabel = "CUSTOM PERIOD";
     }
 
     const rangeStr = `(${format(s, "dd-MM-yyyy")} to ${format(e, "dd-MM-yyyy")})`;
@@ -425,11 +446,11 @@ export function TestUtilizationReport() {
         </CardHeader>
 
         <CardContent className="pt-4 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
             {/* Period Preset */}
             <div>
               <Label className="text-xs font-semibold text-gray-700">Time Period</Label>
-              <Select value={preset} onValueChange={(v) => setPreset(v as PresetRange)}>
+              <Select value={preset} onValueChange={(v) => handlePresetChange(v as PresetRange)}>
                 <SelectTrigger className="mt-1 bg-white">
                   <SelectValue />
                 </SelectTrigger>
@@ -441,6 +462,28 @@ export function TestUtilizationReport() {
                   <SelectItem value="custom">Custom Date Range</SelectItem>
                 </SelectContent>
               </Select>
+            </div>
+
+            {/* From Date */}
+            <div>
+              <Label className="text-xs font-semibold text-gray-700">From Date</Label>
+              <Input
+                type="date"
+                value={customFrom}
+                onChange={(e) => handleFromChange(e.target.value)}
+                className="mt-1 bg-white"
+              />
+            </div>
+
+            {/* To Date */}
+            <div>
+              <Label className="text-xs font-semibold text-gray-700">To Date</Label>
+              <Input
+                type="date"
+                value={customTo}
+                onChange={(e) => handleToChange(e.target.value)}
+                className="mt-1 bg-white"
+              />
             </div>
 
             {/* Category Filter */}
@@ -460,7 +503,7 @@ export function TestUtilizationReport() {
             </div>
 
             {/* Search Input */}
-            <div className={preset === "custom" ? "" : "sm:col-span-2"}>
+            <div>
               <Label className="text-xs font-semibold text-gray-700">Search Test Name</Label>
               <div className="relative mt-1">
                 <Search className="w-4 h-4 absolute left-2.5 top-2.5 text-gray-400" />
@@ -472,30 +515,6 @@ export function TestUtilizationReport() {
                 />
               </div>
             </div>
-
-            {/* Custom Range pickers */}
-            {preset === "custom" && (
-              <>
-                <div>
-                  <Label className="text-xs font-semibold text-gray-700">From Date</Label>
-                  <Input
-                    type="date"
-                    value={customFrom}
-                    onChange={(e) => setCustomFrom(e.target.value)}
-                    className="mt-1 bg-white"
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs font-semibold text-gray-700">To Date</Label>
-                  <Input
-                    type="date"
-                    value={customTo}
-                    onChange={(e) => setCustomTo(e.target.value)}
-                    className="mt-1 bg-white"
-                  />
-                </div>
-              </>
-            )}
           </div>
 
           {/* Active Period Banner */}
