@@ -34,7 +34,7 @@ export default function DashboardLab() {
   return (
     <AppLayout sidebarRole="lab">
       <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
-        <TabsList className="flex flex-wrap gap-1">
+        <TabsList className="h-auto min-h-10 flex flex-wrap gap-1.5 justify-start w-full p-1.5 bg-slate-100/90 border border-slate-200">
           <TabsTrigger value="pathology" className="flex items-center gap-1.5 text-xs sm:text-sm">
             <Microscope className="w-3.5 h-3.5" />
             <span>New Lab Report</span>
