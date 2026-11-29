@@ -8,7 +8,8 @@ import { PathologyReportHistory } from "@/components/lab/PathologyReportHistory"
 import { PathologyTestTypeManager } from "@/components/lab/PathologyTestTypeManager";
 import { LabStockManager } from "@/components/lab/LabStockManager";
 import { LabReportsTracking } from "@/components/lab/LabReportsTracking";
-import { ShoppingCart, Microscope, History, Settings2, BedDouble, Boxes, BarChart3, ClipboardList } from "lucide-react";
+import { TestUtilizationReport } from "@/components/lab/TestUtilizationReport";
+import { ShoppingCart, Microscope, History, Settings2, BedDouble, Boxes, BarChart3, ClipboardList, FileSpreadsheet } from "lucide-react";
 import AppLayout from "@/layouts/AppLayout";
 import { IPDLabQueue } from "@/components/ipd/IPDLabQueue";
 import { PendingLabTests } from "@/components/lab/PendingLabTests";
@@ -50,6 +51,10 @@ export default function DashboardLab() {
             <BarChart3 className="w-3.5 h-3.5" />
             <span>Reports &amp; Tracking</span>
           </TabsTrigger>
+          <TabsTrigger value="utilization" className="flex items-center gap-1.5 text-xs sm:text-sm">
+            <FileSpreadsheet className="w-3.5 h-3.5" />
+            <span>Test Utilization</span>
+          </TabsTrigger>
           <TabsTrigger value="manage-tests" className="flex items-center gap-1.5 text-xs sm:text-sm">
             <Settings2 className="w-3.5 h-3.5" />
             <span>Manage Tests</span>
@@ -86,6 +91,10 @@ export default function DashboardLab() {
 
         <TabsContent value="reports">
           <LabReportsTracking />
+        </TabsContent>
+
+        <TabsContent value="utilization">
+          <TestUtilizationReport />
         </TabsContent>
 
         <TabsContent value="manage-tests">

@@ -7,9 +7,10 @@ import { PathologyReportWizard } from "@/components/lab/PathologyReportWizard";
 import { PathologyReportHistory } from "@/components/lab/PathologyReportHistory";
 import { PathologyTestTypeManager } from "@/components/lab/PathologyTestTypeManager";
 import { LabReportsTracking } from "@/components/lab/LabReportsTracking";
+import { TestUtilizationReport } from "@/components/lab/TestUtilizationReport";
 import { PendingLabTests } from "@/components/lab/PendingLabTests";
 import { IPDLabQueue } from "@/components/ipd/IPDLabQueue";
-import { ShoppingCart, FlaskConical, Microscope, History, Settings2, BedDouble, BarChart3, ClipboardList } from "lucide-react";
+import { ShoppingCart, FlaskConical, Microscope, History, Settings2, BedDouble, BarChart3, ClipboardList, FileSpreadsheet } from "lucide-react";
 
 export default function AdminLabs() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -45,6 +46,10 @@ export default function AdminLabs() {
               <BarChart3 className="w-3.5 h-3.5" />
               <span>Reports &amp; Tracking</span>
             </TabsTrigger>
+            <TabsTrigger value="utilization" className="flex items-center gap-1.5 text-xs sm:text-sm">
+              <FileSpreadsheet className="w-3.5 h-3.5" />
+              <span>Test Utilization</span>
+            </TabsTrigger>
             <TabsTrigger value="manage-tests" className="flex items-center gap-1.5 text-xs sm:text-sm">
               <Settings2 className="w-3.5 h-3.5" />
               <span>Manage Tests</span>
@@ -74,6 +79,9 @@ export default function AdminLabs() {
           </TabsContent>
           <TabsContent value="reports">
             <LabReportsTracking />
+          </TabsContent>
+          <TabsContent value="utilization">
+            <TestUtilizationReport />
           </TabsContent>
           <TabsContent value="manage-tests">
             <PathologyTestTypeManager priceEditable />
