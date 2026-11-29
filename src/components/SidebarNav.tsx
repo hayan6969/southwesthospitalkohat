@@ -1,6 +1,6 @@
 
 import { NavLink, useLocation } from "react-router-dom";
-import { User, Users, Calendar, FileText, Inbox, Info, Activity, Building2, Shield, Pill, Clock, TestTube, CreditCard, Calculator, Receipt, Settings, ChartBar, UserPlus, Stethoscope, Upload, CheckCircle, RotateCcw, FlaskConical, Menu, X, Package, Warehouse, Tag, PackageCheck, BedDouble, ClipboardList } from "lucide-react";
+import { User, Users, Calendar, FileText, Inbox, Info, Activity, Building2, Shield, Pill, Clock, TestTube, CreditCard, Calculator, Receipt, Settings, ChartBar, UserPlus, Stethoscope, Upload, CheckCircle, RotateCcw, FlaskConical, Menu, X, Package, Warehouse, Tag, PackageCheck, BedDouble, ClipboardList, FileSpreadsheet } from "lucide-react";
 import { useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -114,6 +114,7 @@ const navsByRole: Record<string, { label: string; to: string; icon: React.Elemen
     { label: "Lab", to: "/dashboard/lab?tab=pathology", icon: TestTube },
     { label: "Lab History", to: "/dashboard/lab?tab=pathology-history", icon: FileText },
     { label: "Reports & Tracking", to: "/dashboard/lab?tab=reports", icon: ChartBar },
+    { label: "Test Utilization", to: "/dashboard/lab?tab=utilization", icon: FileSpreadsheet },
     { label: "Manage Tests", to: "/dashboard/lab?tab=manage-tests", icon: FlaskConical },
     { label: "Lab Stock", to: "/dashboard/lab?tab=stock", icon: FlaskConical },
     { label: "Request Supplies", to: "/dashboard/lab?tab=supplies", icon: Package },

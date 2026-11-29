@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -40,6 +41,7 @@ interface RawRow {
 const localDate = (ymd: string) => new Date(`${ymd}T00:00:00`);
 
 export function LabReportsTracking() {
+  const [, setSearchParams] = useSearchParams();
   const today = getCurrentPakistanDate(); // yyyy-MM-dd
   const [period, setPeriod] = useState<Period>("daily");
   const [anchor, setAnchor] = useState<string>(today);
@@ -393,10 +395,19 @@ export function LabReportsTracking() {
 
       {/* Filters */}
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="flex items-center gap-2">
             <BarChart3 className="w-5 h-5 text-blue-600" /> Lab Reports Register
           </CardTitle>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setSearchParams({ tab: "utilization" })}
+            className="border-blue-200 text-blue-700 hover:bg-blue-50 text-xs flex items-center gap-1.5"
+          >
+            <FileSpreadsheet className="w-3.5 h-3.5 text-blue-600" />
+            <span>Monthly Test Utilization</span>
+          </Button>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
