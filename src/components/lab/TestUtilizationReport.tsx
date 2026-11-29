@@ -289,7 +289,8 @@ export function TestUtilizationReport() {
     setExporting(true);
     try {
       await generateTestUtilizationPDF({
-        title: categoryTitle,
+        title: "STATISTICAL DATA OF MONTHLY LABORATORY TESTS",
+        categoryName: categoryTitle,
         periodLabel,
         dateRangeStr,
         items: tableItems,
@@ -400,7 +401,7 @@ export function TestUtilizationReport() {
             <div>
               <CardTitle className="text-lg font-bold text-gray-900 flex items-center gap-2">
                 <FileSpreadsheet className="w-5 h-5 text-blue-600" />
-                Laboratory Test Utilization &amp; Statistical Report
+                STATISTICAL DATA OF MONTHLY LABORATORY TESTS
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-0.5">
                 Generate and print monthly test quantity statistics formatted for official records and audit.
@@ -522,7 +523,7 @@ export function TestUtilizationReport() {
             <div className="flex items-center gap-2 text-slate-700 font-medium">
               <Calendar className="w-4 h-4 text-blue-600" />
               <span>
-                Report Filter: <strong className="text-blue-900">{categoryTitle}</strong> &bull; {dateRangeStr}
+                Report Title: <strong className="text-blue-900">STATISTICAL DATA OF MONTHLY LABORATORY TESTS</strong> &bull; {categoryTitle} &bull; {dateRangeStr}
               </span>
             </div>
             <div className="text-slate-500 hidden sm:block">

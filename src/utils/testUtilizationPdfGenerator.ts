@@ -47,7 +47,8 @@ const loadImageDataUrl = async (url: string): Promise<string | null> => {
 
 export async function generateTestUtilizationPDF(options: TestUtilizationPdfOptions): Promise<void> {
   const {
-    title = 'SPECIAL CHEMISTRY & HORMONE PROFILE',
+    title = 'STATISTICAL DATA OF MONTHLY LABORATORY TESTS',
+    categoryName,
     periodLabel = 'FOR PREVIOUS THREE MONTHS',
     dateRangeStr,
     items,
@@ -118,23 +119,40 @@ export async function generateTestUtilizationPDF(options: TestUtilizationPdfOpti
 
     currentY += 10;
 
-    // 2. Report Main Title (Matches reference photo)
+    // 2. Report Main Title (STATISTICAL DATA OF MONTHLY LABORATORY TESTS in all caps)
     doc.setTextColor(25, 30, 45);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(13);
-    const mainTitle = `${title} UTILIZATION REPORT ${periodLabel}`.toUpperCase();
-    const splitTitle = doc.splitTextToSize(mainTitle, contentWidth - 10);
-    doc.text(splitTitle, pageWidth / 2, currentY, { align: 'center' });
+    const mainTitle = (title || 'STATISTICAL DATA OF MONTHLY LABORATORY TESTS').toUpperCase();
+    doc.text(mainTitle, pageWidth / 2, currentY, { align: 'center' });
 
-    currentY += splitTitle.length * 5.5 + 1.5;
+    currentY += 5.5;
+
+    // Subtitle with category if not "all"
+    if (categoryName && !categoryName.toUpperCase().includes('ALL')) {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(15, 76, 129);
+      doc.text(categoryName.toUpperCase(), pageWidth / 2, currentY, { align: 'center' });
+      currentY += 5;
+    }
+
+    // Period Label (e.g. "FOR PREVIOUS THREE MONTHS")
+    if (periodLabel) {
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(60, 60, 60);
+      doc.text(periodLabel.toUpperCase(), pageWidth / 2, currentY, { align: 'center' });
+      currentY += 4.5;
+    }
 
     // Date Range in parentheses
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(50, 50, 50);
+    doc.setFontSize(9.5);
+    doc.setTextColor(40, 40, 40);
     doc.text(dateRangeStr, pageWidth / 2, currentY, { align: 'center' });
 
-    currentY += 8;
+    currentY += 7.5;
   };
 
   const drawFooter = (pageNum: number, totalPages: number) => {
